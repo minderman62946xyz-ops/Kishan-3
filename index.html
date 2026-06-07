@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sinu Love Adventure 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+      font-family: 'Comic Sans MS', cursive;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 45px;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 20px;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 30px #ff0066; }
+    }
+    .step {
+      margin: 50px;
+      font-size: 28px;
+      animation: fadeIn 2s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn {
+      background: #fff;
+      color: #ff0066;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      margin: 20px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ff3399;
+      color: #fff;
+      transform: scale(1.1);
+    }
+    #output {
+      font-size: 24px;
+      margin-top: 30px;
+      min-height: 50px;
+      animation: dance 3s infinite;
+    }
+    @keyframes dance {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.2) rotate(5deg); }
+      50% { transform: scale(1) rotate(-5deg); }
+      75% { transform: scale(1.2) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>💍 Sinu Love Adventure Game 💍</h1>
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="step">Step 1: Sinu, click to know the secret 😱</div>
+  <button class="btn" onclick="show('Secret: Kishan Sir loves you more than 100000000000 stars ✨💖')">Reveal Secret</button>
+
+  <div class="step">Step 2: Want to see how much? Scroll down slowly 😍</div>
+
+  <div id="output"></div>
+
+  <script>
+    // Infinite scroll generator
+    window.addEventListener('scroll', () => {
+      for(let i=0; i<3; i++){
+        let line = document.createElement('div');
+        line.className = 'line';
+        line.innerHTML = "I Love You meri Jaan my Sinu, ummmm ♥️💋🫂";
+        line.style.fontSize = "26px";
+        line.style.margin = "20px";
+        line.style.animation = "dance 3s infinite";
+        document.body.appendChild(line);
+      }
+    });
+
+    function show(msg) {
+      document.getElementById('output').innerHTML = msg;
+    }
+  </script>
+</body>
+</html>
